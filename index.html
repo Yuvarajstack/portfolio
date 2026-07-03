@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your YuvaraJ B — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: #0d0f0c;
+  --bg-alt: #b8bdb0;
+  --fg: #f0efe6;
+  --fg-dim: #9a9d8f;
+  --accent: #c8ff5e;
+  --line: rgba(240,239,230,0.12);
+  --mono: 'IBM Plex Mono', monospace;
+  --display: 'Space Grotesk', sans-serif;
+  --body: 'Inter', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--body);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+.grain{
+  position:fixed;inset:0;pointer-events:none;z-index:1;
+  opacity:0.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+a{color:inherit;text-decoration:none;}
+
+/* NAV */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:24px 48px;
+  backdrop-filter:blur(10px);
+  background:rgba(13,15,12,0.6);
+  border-bottom:1px solid transparent;
+  transition:border-color 0.3s ease;
+}
+#navbar.scrolled{border-bottom-color:var(--line);}
+
+.logo{font-family:var(--display);font-weight:700;font-size:1.1rem;letter-spacing:-0.02em;}
+.logo .dot{color:var(--accent);}
+
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{
+  font-family:var(--mono);font-size:0.82rem;color:var(--fg-dim);
+  position:relative;padding-bottom:4px;
+  transition:color 0.25s ease;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:0;width:0;height:1px;
+  background:var(--accent);transition:width 0.3s ease;
+}
+.nav-links a:hover{color:var(--fg);}
+.nav-links a:hover::after{width:100%;}
+
+.nav-linkedin{
+  font-family:var(--mono);font-size:0.8rem;
+  border:1px solid var(--line);padding:8px 16px;border-radius:100px;
+  transition:all 0.25s ease;
+}
+.nav-linkedin:hover{
+  background:var(--accent);color:var(--bg);border-color:var(--accent);
+  transform:translateY(-2px);
+}
+
+@media (max-width:768px){
+  .nav-links{display:none;}
+  #navbar{padding:20px 24px;}
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:0 48px;position:relative;
+}
+.eyebrow{
+  font-family:var(--mono);font-size:0.82rem;color:var(--accent);
+  margin-bottom:24px;
+  opacity:0;animation:fadeUp 0.7s ease forwards;
+}
+.hero-title{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(2.6rem, 8vw, 6rem);
+  line-height:1.02;letter-spacing:-0.03em;
+}
+.hero-title .line{
+  display:block;overflow:hidden;
+}
+.hero-title .line span, .hero-title .line{
+  opacity:0;transform:translateY(100%);
+  animation:revealLine 0.9s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+.hero-title .line[data-line="1"]{animation-delay:0.15s;}
+.hero-title .line[data-line="2"]{animation-delay:0.28s;}
+.hero-title .line[data-line="3"]{animation-delay:0.41s;}
+.hero-title em{color:var(--accent);font-style:normal;}
+
+.hero-sub{
+  font-family:var(--body);color:var(--fg-dim);font-size:1.05rem;
+  margin-top:28px;max-width:480px;
+  opacity:0;animation:fadeUp 0.7s ease forwards;animation-delay:0.6s;
+}
+
+.hero-actions{
+  display:flex;gap:16px;margin-top:40px;
+  opacity:0;animation:fadeUp 0.7s ease forwards;animation-delay:0.75s;
+}
+
+.btn{
+  font-family:var(--mono);font-size:0.85rem;
+  padding:14px 28px;border-radius:100px;
+  position:relative;overflow:hidden;
+  display:inline-block;
+  transition:transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn span{position:relative;z-index:2;}
+.btn-primary{background:var(--accent);color:var(--bg);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 24px -8px rgba(200,255,94,0.4);}
+.btn-primary:active{transform:translateY(-1px) scale(0.98);}
+.btn-ghost{border:1px solid var(--line);color:var(--fg);}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);}
+.btn-ghost:active{transform:translateY(-1px) scale(0.98);}
+
+.scroll-cue{
+  position:absolute;bottom:48px;left:48px;
+  width:1px;height:60px;background:var(--line);
+  overflow:hidden;
+}
+.scroll-cue span{
+  display:block;width:100%;height:24px;background:var(--accent);
+  animation:scrollCue 1.8s ease-in-out infinite;
+}
+@media (max-width:768px){.scroll-cue{display:none;}}
+
+@keyframes revealLine{
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(16px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes scrollCue{
+  0%{transform:translateY(-100%);}
+  100%{transform:translateY(160%);}
+}
+
+/* SECTIONS */
+.section{
+  padding:120px 48px;max-width:1100px;margin:0 auto;
+  position:relative;
+}
+.section-label{
+  font-family:var(--mono);font-size:0.8rem;color:var(--accent);
+  margin-bottom:48px;letter-spacing:0.02em;
+}
+
+/* PROJECT LIST */
+.project-list{display:flex;flex-direction:column;}
+.project-row{
+  display:flex;align-items:center;gap:24px;
+  padding:32px 0;border-top:1px solid var(--line);
+  opacity:0;transform:translateY(24px);
+  transition:transform 0.3s ease;
+}
+.project-row.in-view{animation:fadeUp 0.7s ease forwards;}
+.project-row:last-child{border-bottom:1px solid var(--line);}
+.project-meta{flex:1;}
+.project-meta h3{
+  font-family:var(--display);font-weight:600;font-size:1.5rem;
+  margin-bottom:6px;transition:color 0.25s ease, transform 0.25s ease;
+}
+.project-meta p{color:var(--fg-dim);font-size:0.95rem;}
+.project-tags{
+  font-family:var(--mono);font-size:0.78rem;color:var(--fg-dim);
+  white-space:nowrap;
+}
+.project-arrow{
+  font-size:1.3rem;color:var(--fg-dim);
+  transition:transform 0.3s ease, color 0.3s ease;
+}
+.project-row:hover{transform:translateX(8px);}
+.project-row:hover .project-meta h3{color:var(--accent);}
+.project-row:hover .project-arrow{transform:translateX(6px);color:var(--accent);}
+
+/* ABOUT */
+.about-text{
+  font-size:1.3rem;line-height:1.6;max-width:680px;
+  color:var(--fg);font-family:var(--body);
+}
+.skills-grid{
+  display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;
+}
+.skills-grid span{
+  font-family:var(--mono);font-size:0.82rem;
+  border:1px solid var(--line);padding:10px 18px;border-radius:100px;
+  color:var(--fg-dim);transition:all 0.25s ease;
+}
+.skills-grid span:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+/* CONTACT */
+.contact-section{text-align:left;}
+.contact-title{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(2.2rem,6vw,4rem);letter-spacing:-0.02em;
+}
+.contact-sub{color:var(--fg-dim);margin-top:16px;font-size:1.05rem;}
+.contact-links{
+  display:flex;flex-direction:column;margin-top:48px;
+}
+.contact-link{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:24px 0;border-top:1px solid var(--line);
+  transition:padding-left 0.25s ease;
+}
+.contact-links .contact-link:last-child{border-bottom:1px solid var(--line);}
+.contact-link-label{font-family:var(--mono);font-size:0.82rem;color:var(--fg-dim);}
+.contact-link-value{font-family:var(--display);font-size:1.2rem;font-weight:500;}
+.contact-link:hover{padding-left:12px;}
+.contact-link:hover .contact-link-value{color:var(--accent);}
+
+footer{
+  padding:32px 48px;text-align:center;
+  font-family:var(--mono);font-size:0.78rem;color:var(--fg-dim);
+  border-top:1px solid var(--line);
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
+}
+
+@media (max-width:768px){
+  .hero, .section{padding-left:24px;padding-right:24px;}
+  .project-row{flex-wrap:wrap;}
+  .project-tags{order:3;}
+}
+
+:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<nav id="navbar">
+  <span class="logo">YUBARAJ B <span class="dot">.</span></span>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://www.linkedin.com/in/yuvarajb-stack" target="_blank" rel="noopener" class="nav-linkedin">LinkedIn ↗</a>
+</nav>
+
+<header class="hero">
+  <p class="eyebrow">// portfolio — 2026</p>
+  <h1 class="hero-title">
+    <span class="line" data-line="1">Building things</span>
+    <span class="line" data-line="2">that <em>work</em>, and</span>
+    <span class="line" data-line="3">work <em>well</em>.</span>
+  </h1>
+  <p class="hero-sub">YuvaraJ — Full Stack developer  / Discipline, based in Bengaluru.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="#work">
+      <span>View Work</span>
+    </a>
+    <a class="btn btn-ghost" href="/resume.pdf" target="_blank" rel="noopener">
+      <span>Résumé</span>
+    </a>
+  </div>
+  <div class="scroll-cue"><span></span></div>
+</header>
+
+<main>
+
+  <section id="work" class="section">
+    <p class="section-label">01 - Selected Works</p>
+    <div class="project-list">
+
+      <a class="project-row" href="#" target="_blank" rel="noopener">
+        <div class="project-meta">
+          <h3>Full Stack Web application</h3>
+          <p>Designed and Developed a scalable full-stack web application using React.js Node.js
+            Express.js and MongoDB.Built with secure authentication, RESTful APIs,responsive UL,
+            optimized performance,and cloud-ready architecture to deliver a seamless user Experience.
+          </p>
+        </div>
+        <span class="project-tags">Web App · 2026</span>
+        <span class="project-arrow">→</span>
+      </a>
+
+      <a class="project-row" href="#" target="_blank" rel="noopener">
+        <div class="project-meta">
+          <h3>Innovation Hub</h3>
+          <p>An innovation-driven platform built to transform ideas into scalable digital solutions
+            . Leveraging React.js, Node.js, Express.js, and MongoDB to deliver AI-powered features,
+             cloud integration, secure authentication, and exceptional user experiences.</p>
+        </div>
+        <span class="project-tags">Innovation AI Technology · 2025</span>
+        <span class="project-arrow">→</span>
+      </a>
+
+      <a class="project-row" href="#" target="_blank" rel="noopener">
+        <div class="project-meta">
+          <h3>Creative Design Hub</h3>
+          <p>A modern digital design platform focused on creating exceptional user experiences through
+             intuitive UI/UX design, interactive prototypes, branding solutions, and visually engaging
+             interfaces. Built with creativity, accessibility, and performance in mind.</p>
+        </div>
+        <span class="project-tags">UI/UX Branding Innovation · 2025</span>
+        <span class="project-arrow">→</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section id="about" class="section about-section">
+    <p class="section-label">02 — About</p>
+    <p class="about-text">
+       I'm <b>Yuvaraj B</b>, I am passionate and detail-oriented Full Stack Developer with strong expertise in building responsive, scalable,and user-friendly web applications. I specialize in both frontend and backend development, with hands-on experience in modern technologies such as HTML, CSS, JavaScript, React, Node.js, Express, and MongoDB.<br><br>
+I enjoy transforming ideas into real-world digital solutions by designing clean user interfaces and developing efficient server-side logic. I focus on writing clean, maintainable code and continuously improving application performance and user experience.<br><br>
+I am highly motivated to work in collaborative environments, contribute to innovative projects, and keep learning new technologies in the ever-evolving software development industry. My goal is to build impactful products that solve real-world problems and deliver value to users.
+    </p>
+    <div class="skills-grid">
+      <span>MongoDB<p> 
+        Store and manage 
+        application
+         & NoSQL
+        Database.
+      </p></span>
+      <span>Express.js<p>
+        Backend Framework & Bulid scalable APIs.
+      </p></span>
+      <span>React.js<p>
+        Building interactive user interfaces Database.
+      </p></span>
+      <span>HTML5 & CSS3<p>
+        Buliding responsive and modern web pages.
+      </p></span>
+      <span>Node.js<p>
+        Developing scalable server-side applications.
+      </p></span>
+      <span>JavaScript<p>
+        Developing dynamic web applications.
+      </p></span>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact-section">
+    <p class="section-label">03 — Contact</p>
+    <h2 class="contact-title">Let's talk.</h2>
+    <p class="contact-sub">Open to opportunities and collaborations. Reach out anytime.</p>
+    <div class="contact-links">
+      <a href="mailto:chillingwithtiger222@email.com" class="contact-link">
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-value">chillingwithtiger222@email.com</span>
+      </a>
+      <a href="https://www.linkedin.com/in/yuvarajb-stack" target="_blank" rel="noopener" class="contact-link">
+        <span class="contact-link-label">LinkedIn</span>
+        <span class="contact-link-value">www.linkedin.com/in/yuvarajb-stack</span>
+      </a>
+      <a href="https://github.com/YuvaraJStack" target="_blank" rel="noopener" class="contact-link">
+        <span class="contact-link-label">GitHub</span>
+        <span class="contact-link-value">github.com/YuvaraJStack</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 YuvaraJ B. Built with HTML, CSS &amp; a little JS.</p>
+</footer>
+
+<script>
+// Navbar border-on-scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Reveal project rows as they enter the viewport
+const rows = document.querySelectorAll('.project-row');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationDelay = `${i * 0.08}s`;
+      entry.target.classList.add('in-view');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+rows.forEach(row => observer.observe(row));
+
+// Smooth in-page scrolling for nav links (fallback for older browsers)
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+</script>
+</body>
+</html>
